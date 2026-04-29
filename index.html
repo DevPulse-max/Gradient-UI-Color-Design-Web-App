@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient UI App</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (Sharp Icons) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Styling & Theme */
+        :root {
+            --color-1: #7BD5F5;
+            --color-2: #787FF6;
+            --color-3: #4ADEDE;
+            --color-4: #1CA7EC;
+            --color-5: #1F2F98;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #ffffff; /* White theme base */
+            color: #333333;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Navbar & Transparent Offcanvas */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .offcanvas.transparent-sidebar {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); /* Smooth transparency */
+            border-left: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Buttons with Upward Shadow Hover */
+        .btn-custom {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--color-4), var(--color-2));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(30, 47, 152, 0.3);
+            color: white;
+        }
+
+        /* Gradient Cards */
+        .gradient-card {
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .gradient-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gradient-card h5 {
+            color: #F1F1F1; /* Requested Heading Color */
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0.5rem;
+            z-index: 2;
+        }
+
+        .gradient-card p {
+            color: #e3dfd5; /* Requested Paragraph Color */
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            z-index: 2;
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            position: relative;
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+        
+        .search-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .search-input {
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 2px solid #eee;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-4);
+        }
+
+        /* Custom Gradient Creator */
+        .custom-preview {
+            width: 100%;
+            height: 150px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #7BD5F5, #1F2F98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-font fw-bold" href="#" style="color: var(--color-5);">
+                <i class="bi bi-palette-fill" style="color: var(--color-4);"></i> UI Gradients
+            </a>
+            
+            <!-- Hamburger Menu for Mobile -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+
+            <!-- Desktop Menu -->
+            <div class="collapse navbar-collapse d-none d-lg-block">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#gallery"><i class="bi bi-grid"></i> Background Gradients</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="btn-custom" data-bs-toggle="modal" data-bs-target="#createGradientModal">
+                            <i class="bi bi-plus-lg fs-5"></i> Create Gradients
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Transparent Offcanvas (Slide Bar for Mobile/Responsive) -->
+    <div class="offcanvas offcanvas-end transparent-sidebar" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title brand-font fw-bold">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav flex-column gap-3">
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark fs-5" href="#gallery" data-bs-dismiss="offcanvas">
+                        <i class="bi bi-grid-fill me-2" style="color: var(--color-4);"></i> Background Gradients
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <button class="btn-custom w-100 justify-content-center" data-bs-toggle="modal" data-bs-target="#createGradientModal" data-bs-dismiss="offcanvas">
+                        <i class="bi bi-plus-lg"></i> Create Gradients
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5" id="gallery">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold" style="color: var(--color-5);">Explore & Create Beautiful Gradients</h2>
+            <p class="text-muted">Click any gradient to copy its CSS code instantly.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search colors (e.g., blue, purple)...">
+        </div>
+
+        <!-- Gradient Grid -->
+        <div class="row" id="gradientGrid">
+            <!-- Gradients injected via JS -->
+        </div>
+    </div>
+
+    <!-- Create Custom Gradient Modal -->
+    <div class="modal fade" id="createGradientModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title brand-font fw-bold">Create Custom Gradient</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="custom-preview" id="customPreview"></div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label font-monospace small">Color 1</label>
+                            <input type="color" class="form-control form-control-color w-100" id="color1" value="#7BD5F5">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-monospace small">Color 2</label>
+                            <input type="color" class="form-control form-control-color w-100" id="color2" value="#1F2F98">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="form-label font-monospace small">CSS Code</label>
+                        <textarea class="form-control" id="customCode" rows="2" readonly></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-custom w-100 justify-content-center" onclick="copyCustomCode()">
+                        <i class="bi bi-clipboard"></i> Copy CSS Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Core Palette Required
+        const palette = ['#7BD5F5', '#787FF6', '#4ADEDE', '#1CA7EC', '#1F2F98'];
+        
+        // Generate 50 Gradients dynamically to ensure variety
+        const gradients = [];
+        const colorNames = ["Ocean", "Sky", "Neon", "Deep", "Royal", "Breeze", "Wave", "Night", "Crystal", "Magic"];
+        
+        for (let i = 0; i < 50; i++) {
+            // Pick a random base color from user palette, and another random complementary/hex color
+            const c1 = palette[Math.floor(Math.random() * palette.length)];
+            
+            // For the second color, either use another from palette or generate a nice variation
+            const usePalette = Math.random() > 0.5;
+            let c2;
+            if(usePalette) {
+                c2 = palette[Math.floor(Math.random() * palette.length)];
+            } else {
+                // Generate a smooth vibrant hex 
+                const randomHue = Math.floor(Math.random() * 360);
+                c2 = `hsl(${randomHue}, 80%, 60%)`;
+            }
+            
+            // Avoid solid colors
+            if(c1 === c2) c2 = '#1F2F98'; 
+
+            const angle = Math.floor(Math.random() * 360);
+            const name = `${colorNames[i % colorNames.length]} ${i + 1}`;
+            
+            gradients.push({
+                name: name,
+                css: `linear-gradient(${angle}deg, ${c1}, ${c2})`,
+                tags: `${c1} ${c2} ${name}`.toLowerCase()
+            });
+        }
+
+        // Render Gradients
+        const grid = document.getElementById('gradientGrid');
+        
+        function renderGradients(filter = '') {
+            grid.innerHTML = '';
+            gradients.forEach(grad => {
+                if (grad.tags.includes(filter.toLowerCase())) {
+                    const col = document.createElement('div');
+                    col.className = 'col-lg-4 col-md-6 mb-4';
+                    col.innerHTML = `
+                        <div class="gradient-card" style="background: ${grad.css};" onclick="copyToClipboard('${grad.css}')">
+                            <h5>${grad.name}</h5>
+                            <p>background: ${grad.css};</p>
+                        </div>
+                    `;
+                    grid.appendChild(col);
+                }
+            });
+        }
+
+        // Initialize Render
+        renderGradients();
+
+        // Search Functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderGradients(e.target.value);
+        });
+
+        // Copy functionality for gallery
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(`background: ${text};`).then(() => {
+                alert('CSS Copied to clipboard!');
+            });
+        }
+
+        // Custom Gradient Logic
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const preview = document.getElementById('customPreview');
+        const codeInput = document.getElementById('customCode');
+
+        function updateCustomGradient() {
+            const css = `linear-gradient(135deg, ${color1.value}, ${color2.value})`;
+            preview.style.background = css;
+            codeInput.value = `background: ${css};`;
+        }
+
+        color1.addEventListener('input', updateCustomGradient);
+        color2.addEventListener('input', updateCustomGradient);
+        updateCustomGradient(); // Init code input
+
+        function copyCustomCode() {
+            codeInput.select();
+            document.execCommand('copy');
+            alert('Custom Gradient CSS Copied!');
+        }
+    </script>
+</body>
+</html>
